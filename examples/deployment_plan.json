@@ -1,0 +1,29 @@
+{
+  "deployment_id": "synthetic-macmini-openclaw-plan",
+  "hardware": {
+    "machine": "Mac mini M4 Pro",
+    "memory_gb": 48,
+    "cpu_cores": 14
+  },
+  "runtime": {
+    "local_model": "local-llm-placeholder",
+    "threads": 4,
+    "memory_per_thread_gb": 8,
+    "host_reserve_gb": 8,
+    "containerized": true,
+    "separate_workdirs": true
+  },
+  "config_files": ["identification.md", "sole.md"],
+  "integrations": [
+    {
+      "name": "Microsoft Graph",
+      "auth": "certificate",
+      "client_secret_present": false,
+      "scopes": ["Sites.Selected"]
+    }
+  ],
+  "document_pipeline": {
+    "steps": ["pull", "parse", "stage", "review_queue"]
+  },
+  "handoff_docs": ["setup.md", "runbook.md", "troubleshooting.md"]
+}

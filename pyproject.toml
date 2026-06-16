@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openclaw-deploy-audit-kit"
+version = "0.1.0"
+description = "Audit OpenClaw-style local agent deployment plans for runtime, isolation, memory, integration, and handoff readiness."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Kartik Mishra" }]
+license = { text = "MIT" }
+keywords = ["openclaw", "local-agents", "ai-automation", "deployment-qa", "mac-mini", "python"]
+
+[project.scripts]
+openclaw-deploy-audit = "openclaw_deploy_audit.cli:main"
